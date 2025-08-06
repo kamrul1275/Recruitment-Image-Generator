@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Recruitment Banner Generator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #f0f2f5;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .controls {
+            padding: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .controls h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .controls p {
+            text-align: center;
+            opacity: 0.9;
+            margin-bottom: 30px;
+        }
+
+        .control-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .input-group label {
+            margin-bottom: 8px;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .input-group input, .input-group select, .input-group textarea {
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            background: rgba(255,255,255,0.95);
+            color: #333;
+        }
+
+        .input-group textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        .input-group input:focus, .input-group select:focus, .input-group textarea:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(255,255,255,0.3);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-2px);
+        }
+
+        .btn.primary {
+            background: #ff6b6b;
+            border-color: #ff6b6b;
+        }
+
+        .btn.primary:hover {
+            background: #ff5252;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255,107,107,0.4);
+        }
+
+        .banner-container {
+            padding: 30px;
+            display: flex;
+            justify-content: center;
+            background: #f8f9fa;
+        }
+
+        .banner {
+            width: 800px;
+            height: 500px;
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .banner-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #1e3a8a;
+            transition: all 0.5s ease;
+        }
+
+        .corner-circles {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+        }
+
+        .corner-circles.top-left {
+            top: 30px;
+            left: 30px;
+        }
+
+        .corner-circles.top-right {
+            top: 30px;
+            right: 30px;
+        }
+
+        .corner-circles.bottom-left {
+            bottom: 30px;
+            left: 30px;
+        }
+
+        .corner-circles.bottom-right {
+            bottom: 30px;
+            right: 30px;
+        }
+
+        .corner-lines {
+            position: absolute;
+            background: white;
+        }
+
+        .corner-lines.top {
+            top: 50px;
+            width: 80px;
+            height: 4px;
+        }
+
+        .corner-lines.bottom {
+            bottom: 50px;
+            width: 80px;
+            height: 4px;
+        }
+
+        .corner-lines.left {
+            left: 30px;
+        }
+
+        .corner-lines.right {
+            right: 30px;
+        }
+
+        .company-logo {
+            position: absolute;
+            top: 30px;
+            right: 120px;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 20px;
+            background: linear-gradient(45deg, #4ade80, #06b6d4, #3b82f6);
+            border-radius: 10px;
+            position: relative;
+        }
+
+        .logo-icon::after {
+            content: '';
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            width: 15px;
+            height: 15px;
+            background: #ef4444;
+            border-radius: 50%;
+        }
+
+        .megaphone {
+            position: absolute;
+            top: 40px;
+            left: 120px;
+            color: white;
+            font-size: 2rem;
+        }
+
+        .main-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 320px;
+            background: #fbbf24;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .main-title {
+            font-size: 3rem;
+            font-weight: 900;
+            color: #1f2937;
+            margin-bottom: 8px;
+            letter-spacing: 2px;
+        }
+
+        .job-position {
+            font-size: 1.3rem;
+            color: #1f2937;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .job-position::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 3px;
+            background: #1f2937;
+        }
+
+        .apply-btn {
+            background: #1f2937;
+            color: white;
+            padding: 10px 25px;
+            font-size: 1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 5px;
+            margin: 15px 0 8px 0;
+            cursor: pointer;
+        }
+
+        .deadline {
+            font-size: 1rem;
+            color: #1f2937;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            font-size: 0.9rem;
+            color: #1f2937;
+            font-weight: 600;
+        }
+
+        .contact-line {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .qr-code {
+            position: absolute;
+            bottom: 80px;
+            right: 80px;
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            color: #1f2937;
+            font-weight: bold;
+        }
+
+        .qr-pattern {
+            width: 70px;
+            height: 70px;
+            background: 
+                linear-gradient(90deg, #000 50%, transparent 50%),
+                linear-gradient(#000 50%, transparent 50%);
+            background-size: 10px 10px;
+            opacity: 0.8;
+        }
+
+        .color-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .color-btn {
+            width: 60px;
+            height: 60px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .color-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .color-btn.active {
+            transform: scale(1.2);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        @media (max-width: 768px) {
+            .banner {
+                width: 100%;
+                max-width: 600px;
+                height: 400px;
+            }
+
+            .main-content {
+                width: 400px;
+                height: 220px;
+            }
+
+            .main-title {
+                font-size: 2.5rem;
+            }
+
+            .job-position {
+                font-size: 1.1rem;
+            }
+
+            .controls h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="controls">
+            <h1>🎯 Professional Recruitment Banner</h1>
+            <p>Create professional recruitment banners like the example above</p>
+            
+            <div class="control-group">
+                <div class="input-group">
+                    <label for="companyName">Company Name</label>
+                    <input type="text" id="companyName" value="Hello Coders BD" placeholder="Enter company name">
+                </div>
+                
+                <div class="input-group">
+                    <label for="mainTitle">Main Title</label>
+                    <input type="text" id="mainTitle" value="WE ARE HIRING" placeholder="Enter main title">
+                </div>
+            </div>
+
+            <div class="control-group">
+                <div class="input-group">
+                    <label for="jobPosition">Job Position</label>
+                    <input type="text" id="jobPosition" value="Executive- Sales Co Ordinator" placeholder="Enter job position">
+                </div>
+                
+                <div class="input-group">
+                    <label for="deadline">Application Deadline</label>
+                    <input type="text" id="deadline" value="Before 09 August 2025" placeholder="Enter deadline">
+                </div>
+            </div>
+
+            <div class="control-group">
+                <div class="input-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" value="hr@hellocodersbd.com" placeholder="Enter email address">
+                </div>
+                
+                <div class="input-group">
+                    <label for="website">Website URL</label>
+                    <input type="text" id="website" value="www.hellocodersbd.com" placeholder="Enter website URL">
+                </div>
+            </div>
+
+            <div class="control-group">
+                <div class="input-group">
+                    <label for="buttonText">Button Text</label>
+                    <input type="text" id="buttonText" value="APPLY NOW" placeholder="Enter button text">
+                </div>
+                
+                <div class="input-group">
+                    <label for="bgColor">Background Color</label>
+                    <select id="bgColor">
+                        <option value="#1e3a8a">Navy Blue</option>
+                        <option value="#1f2937">Dark Gray</option>
+                        <option value="#7c2d12">Dark Brown</option>
+                        <option value="#14532d">Dark Green</option>
+                        <option value="#581c87">Dark Purple</option>
+                        <option value="#dc2626">Dark Red</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <div class="input-group">
+                    <label for="contentBgColor">Content Background</label>
+                    <select id="contentBgColor">
+                        <option value="#fbbf24">Yellow/Gold</option>
+                        <option value="#f97316">Orange</option>
+                        <option value="#06b6d4">Cyan</option>
+                        <option value="#10b981">Green</option>
+                        <option value="#8b5cf6">Purple</option>
+                        <option value="#ef4444">Red</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="bodyBgColor">Page Background</label>
+                    <select id="bodyBgColor">
+                        <option value="#f0f2f5">Light Gray</option>
+                        <option value="#1f2937">Dark Gray</option>
+                        <option value="#0f172a">Dark Slate</option>
+                        <option value="#1e1b4b">Dark Blue</option>
+                        <option value="#14532d">Dark Green</option>
+                        <option value="#7c2d12">Dark Brown</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn primary" onclick="randomizeColors()">🎲 Random Colors</button>
+                <button class="btn" onclick="startAutoChange()">▶️ Auto Change</button>
+                <button class="btn" onclick="stopAutoChange()">⏹️ Stop Auto</button>
+                <button class="btn" onclick="downloadBanner()">📥 Download</button>
+            </div>
+
+            <div class="input-group">
+                <label>Background Color Presets</label>
+                <div class="color-grid" id="colorGrid"></div>
+            </div>
+        </div>
+
+        <div class="banner-container">
+            <div class="banner" id="banner">
+                <div class="banner-bg" id="bannerBg"></div>
+                
+                <!-- Corner decorations -->
+                <div class="corner-circles top-left"></div>
+                <div class="corner-circles top-right"></div>
+                <div class="corner-circles bottom-left"></div>
+                <div class="corner-circles bottom-right"></div>
+                
+                <div class="corner-lines top left"></div>
+                <div class="corner-lines top right"></div>
+                <div class="corner-lines bottom left"></div>
+                <div class="corner-lines bottom right"></div>
+
+                <!-- Company logo -->
+                <div class="company-logo">
+                    <div class="logo-icon"></div>
+                    <span id="companyNameDisplay">Hello Coders BD</span>
+                </div>
+
+                <!-- Megaphone icon -->
+                <div class="megaphone">📢</div>
+
+                <!-- Main content -->
+                <div class="main-content" id="mainContent">
+                    <div class="main-title" id="bannerTitle">WE ARE HIRING</div>
+                    <div class="job-position" id="bannerPosition">Executive- Sales Co Ordinator</div>
+                    <button class="apply-btn" id="applyButton">APPLY NOW</button>
+                    <div class="deadline" id="bannerDeadline">Before 09 August 2025</div>
+                    <div class="contact-info">
+                        <div class="contact-line">
+                            <span>📧</span>
+                            <span>Send your CV to: <span id="bannerEmail">hr@hellocodersbd.com</span></span>
+                        </div>
+                        <div class="contact-line">
+                            <span>🌐</span>
+                            <span>Or apply online at: <span id="bannerWebsite">www.hellocodersbd.com</span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- QR Code -->
+                <div class="qr-code" id="qrCodeContainer" onclick="openWebsite()">
+                    <div style="text-align: center; cursor: pointer;">
+                        <canvas id="qrCanvas" width="70" height="70" style="border: 2px solid #1f2937;"></canvas>
+                        <div style="margin-top: 5px; font-size: 0.7rem; font-weight: bold;">SCAN & VISIT</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Color presets
+        const backgroundColors = [
+            '#1e3a8a', '#1f2937', '#7c2d12', '#14532d', 
+            '#581c87', '#dc2626', '#0c4a6e', '#365314',
+            '#7e22ce', '#b91c1c', '#0e7490', '#166534'
+        ];
+
+        const contentColors = [
+            '#fbbf24', '#f97316', '#06b6d4', '#10b981',
+            '#8b5cf6', '#ef4444', '#f59e0b', '#84cc16',
+            '#6366f1', '#ec4899', '#14b8a6', '#f472b6'
+        ];
+
+        let autoChangeInterval;
+        let currentBgIndex = 0;
+        let currentContentIndex = 0;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            setupColorGrid();
+            updateBanner();
+            
+            // Event listeners
+            document.getElementById('companyName').addEventListener('input', updateBanner);
+            document.getElementById('mainTitle').addEventListener('input', updateBanner);
+            document.getElementById('jobPosition').addEventListener('input', updateBanner);
+            document.getElementById('deadline').addEventListener('input', updateBanner);
+            document.getElementById('email').addEventListener('input', updateBanner);
+            document.getElementById('website').addEventListener('input', updateBanner);
+            document.getElementById('buttonText').addEventListener('input', updateBanner);
+            document.getElementById('bgColor').addEventListener('change', updateBanner);
+            document.getElementById('contentBgColor').addEventListener('change', updateBanner);
+            document.getElementById('bodyBgColor').addEventListener('change', updateBodyBackground);
+        });
+
+        function setupColorGrid() {
+            const colorGrid = document.getElementById('colorGrid');
+            
+            backgroundColors.forEach((color, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'color-btn';
+                btn.style.background = color;
+                btn.onclick = () => selectBgColor(index);
+                if (index === 0) btn.classList.add('active');
+                colorGrid.appendChild(btn);
+            });
+        }
+
+        function selectBgColor(index) {
+            currentBgIndex = index;
+            document.getElementById('bgColor').value = backgroundColors[index];
+            updateBanner();
+            
+            // Update active state
+            document.querySelectorAll('.color-btn').forEach((btn, i) => {
+                btn.classList.toggle('active', i === index);
+            });
+        }
+
+        function updateBanner() {
+            // Update text content
+            document.getElementById('companyNameDisplay').textContent = 
+                document.getElementById('companyName').value || 'Hello Coders BD';
+            document.getElementById('bannerTitle').textContent = 
+                document.getElementById('mainTitle').value || 'WE ARE HIRING';
+            document.getElementById('bannerPosition').textContent = 
+                document.getElementById('jobPosition').value || 'Executive- Sales Co Ordinator';
+            document.getElementById('bannerDeadline').textContent = 
+                document.getElementById('deadline').value || 'Before 09 August 2025';
+            document.getElementById('bannerEmail').textContent = 
+                document.getElementById('email').value || 'hr@hellocodersbd.com';
+            document.getElementById('bannerWebsite').textContent = 
+                document.getElementById('website').value || 'www.hellocodersbd.com';
+            document.getElementById('applyButton').textContent = 
+                document.getElementById('buttonText').value || 'APPLY NOW';
+            
+            // Update colors
+            const bgColor = document.getElementById('bgColor').value;
+            const contentBgColor = document.getElementById('contentBgColor').value;
+            
+            document.getElementById('bannerBg').style.background = bgColor;
+            document.getElementById('mainContent').style.background = contentBgColor;
+            
+            // Generate QR code
+            generateQRCode();
+        }
+
+        function updateBodyBackground() {
+            const bodyBgColor = document.getElementById('bodyBgColor').value;
+            document.body.style.background = bodyBgColor;
+        }
+
+        function generateQRCode() {
+            const canvas = document.getElementById('qrCanvas');
+            const ctx = canvas.getContext('2d');
+            const websiteUrl = document.getElementById('website').value || 'www.hellocodersbd.com';
+            
+            // Clear canvas
+            ctx.clearRect(0, 0, 70, 70);
+            ctx.fillStyle = 'white';
+            ctx.fillRect(0, 0, 70, 70);
+            
+            // Create a simple QR-like pattern (for demo purposes)
+            ctx.fillStyle = '#1f2937';
+            
+            // Create QR code pattern based on website URL
+            const pattern = websiteUrl.split('').map(char => char.charCodeAt(0));
+            
+            for (let i = 0; i < 7; i++) {
+                for (let j = 0; j < 7; j++) {
+                    if ((pattern[i * j % pattern.length] + i + j) % 3 === 0) {
+                        ctx.fillRect(i * 10, j * 10, 8, 8);
+                    }
+                }
+            }
+            
+            // Add corner markers
+            ctx.fillRect(0, 0, 20, 20);
+            ctx.fillStyle = 'white';
+            ctx.fillRect(5, 5, 10, 10);
+            
+            ctx.fillStyle = '#1f2937';
+            ctx.fillRect(50, 0, 20, 20);
+            ctx.fillStyle = 'white';
+            ctx.fillRect(55, 5, 10, 10);
+            
+            ctx.fillStyle = '#1f2937';
+            ctx.fillRect(0, 50, 20, 20);
+            ctx.fillStyle = 'white';
+            ctx.fillRect(5, 55, 10, 10);
+        }
+
+        function openWebsite() {
+            const websiteUrl = document.getElementById('website').value || 'www.hellocodersbd.com';
+            let url = websiteUrl;
+            
+            // Add https:// if not present
+            if (!url.startsWith('http://') && !url.startsWith('https://')) {
+                url = 'https://' + url;
+            }
+            
+            window.open(url, '_blank');
+        }
+
+        function randomizeColors() {
+            // Random background color
+            const randomBgIndex = Math.floor(Math.random() * backgroundColors.length);
+            const randomContentIndex = Math.floor(Math.random() * contentColors.length);
+            
+            document.getElementById('bgColor').value = backgroundColors[randomBgIndex];
+            document.getElementById('contentBgColor').value = contentColors[randomContentIndex];
+            
+            selectBgColor(randomBgIndex);
+        }
+
+        function startAutoChange() {
+            stopAutoChange();
+            autoChangeInterval = setInterval(() => {
+                randomizeColors();
+            }, 2000);
+        }
+
+        function stopAutoChange() {
+            if (autoChangeInterval) {
+                clearInterval(autoChangeInterval);
+                autoChangeInterval = null;
+            }
+        }
+
+        function downloadBanner() {
+            const banner = document.getElementById('banner');
+            
+            // Create canvas
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = 800;
+            canvas.height = 500;
+            
+            // Get current colors
+            const bgColor = document.getElementById('bgColor').value;
+            const contentBgColor = document.getElementById('contentBgColor').value;
+            
+            // Fill background
+            ctx.fillStyle = bgColor;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Draw corner circles (white circles)
+            ctx.fillStyle = 'white';
+            ctx.beginPath();
+            ctx.arc(50, 50, 20, 0, 2 * Math.PI);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(750, 50, 20, 0, 2 * Math.PI);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(50, 450, 20, 0, 2 * Math.PI);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(750, 450, 20, 0, 2 * Math.PI);
+            ctx.fill();
+            
+            // Draw corner lines (white lines)
+            ctx.fillStyle = 'white';
+            ctx.fillRect(70, 46, 80, 8);  // top left line
+            ctx.fillRect(650, 46, 80, 8);  // top right line
+            ctx.fillRect(70, 446, 80, 8);  // bottom left line
+            ctx.fillRect(650, 446, 80, 8);  // bottom right line
+            
+            // Draw main content box
+            ctx.fillStyle = contentBgColor;
+            ctx.roundRect(100, 90, 600, 320, 10);
+            ctx.fill();
+            
+            // Add company logo area (simplified colored rectangle)
+            ctx.fillStyle = '#4ade80';
+            ctx.fillRect(590, 25, 30, 15);
+            ctx.fillStyle = '#ef4444';
+            ctx.beginPath();
+            ctx.arc(630, 20, 6, 0, 2 * Math.PI);
+            ctx.fill();
+            
+            // Add company name
+            ctx.fillStyle = 'white';
+            ctx.font = 'bold 16px Arial';
+            ctx.textAlign = 'right';
+            ctx.fillText(document.getElementById('companyName').value || 'Hello Coders BD', 750, 35);
+            
+            // Add megaphone icon (use text representation)
+            ctx.fillStyle = 'white';
+            ctx.font = '28px Arial';
+            ctx.textAlign = 'left';
+            ctx.fillText('📢', 120, 55);
+            
+            // Add main title
+            ctx.fillStyle = '#1f2937';
+            ctx.font = 'bold 42px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText(document.getElementById('mainTitle').value || 'WE ARE HIRING', 400, 180);
+            
+            // Add job position
+            ctx.font = '18px Arial';
+            ctx.fillText(document.getElementById('jobPosition').value || 'Junior Web Designer', 400, 210);
+            
+            // Add line under job position
+            ctx.fillStyle = '#1f2937';
+            ctx.fillRect(300, 220, 200, 3);
+            
+            // Add apply button
+            ctx.fillStyle = '#1f2937';
+            ctx.fillRect(320, 235, 160, 35);
+            ctx.fillStyle = 'white';
+            ctx.font = 'bold 14px Arial';
+            ctx.fillText(document.getElementById('buttonText').value || 'APPLY NOW', 400, 257);
+            
+            // Add deadline
+            ctx.fillStyle = '#1f2937';
+            ctx.font = 'bold 16px Arial';
+            ctx.fillText(document.getElementById('deadline').value || 'Before 31 August 2025', 400, 285);
+            
+            // Add email with icon
+            ctx.font = '13px Arial';
+            const emailText = '📧 Send your CV to: ' + (document.getElementById('email').value || 'hr@hellocodersbd.com');
+            ctx.fillText(emailText, 400, 315);
+            
+            // Add website with icon
+            const websiteText = '🌐 Or apply online at: ' + (document.getElementById('website').value || 'www.hellocodersbd.com');
+            ctx.fillText(websiteText, 400, 340);
+            
+            // Draw QR Code with proper visibility
+            const qrX = 640;
+            const qrY = 340;
+            const qrSize = 80;
+            
+            // QR Code white background
+            ctx.fillStyle = 'white';
+            ctx.fillRect(qrX, qrY, qrSize, qrSize);
+            
+            // QR Code border
+            ctx.strokeStyle = '#1f2937';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(qrX, qrY, qrSize, qrSize);
+            
+            // Generate QR pattern
+            ctx.fillStyle = '#000000';
+            const websiteUrl = document.getElementById('website').value || 'www.hellocodersbd.com';
+            const pattern = websiteUrl.split('').map(char => char.charCodeAt(0));
+            
+            // Create QR-like pattern
+            const cellSize = 6;
+            const cols = Math.floor(qrSize / cellSize);
+            const rows = Math.floor(qrSize / cellSize);
+            
+            for (let i = 0; i < cols; i++) {
+                for (let j = 0; j < rows; j++) {
+                    const patternIndex = (i + j * cols) % pattern.length;
+                    if ((pattern[patternIndex] + i + j) % 3 === 0) {
+                        ctx.fillRect(qrX + i * cellSize + 2, qrY + j * cellSize + 2, cellSize - 1, cellSize - 1);
+                    }
+                }
+            }
+            
+            // Add corner detection patterns (typical QR code corners)
+            ctx.fillStyle = '#000000';
+            
+            // Top-left corner
+            ctx.fillRect(qrX + 2, qrY + 2, 18, 18);
+            ctx.fillStyle = 'white';
+            ctx.fillRect(qrX + 5, qrY + 5, 12, 12);
+            ctx.fillStyle = '#000000';
+            ctx.fillRect(qrX + 8, qrY + 8, 6, 6);
+            
+            // Top-right corner
+            ctx.fillStyle = '#000000';
+            ctx.fillRect(qrX + qrSize - 20, qrY + 2, 18, 18);
+            ctx.fillStyle = 'white';
+            ctx.fillRect(qrX + qrSize - 17, qrY + 5, 12, 12);
+            ctx.fillStyle = '#000000';
+            ctx.fillRect(qrX + qrSize - 14, qrY + 8, 6, 6);
+            
+            // Bottom-left corner
+            ctx.fillStyle = '#000000';
+            ctx.fillRect(qrX + 2, qrY + qrSize - 20, 18, 18);
+            ctx.fillStyle = 'white';
+            ctx.fillRect(qrX + 5, qrY + qrSize - 17, 12, 12);
+            ctx.fillStyle = '#000000';
+            ctx.fillRect(qrX + 8, qrY + qrSize - 14, 6, 6);
+            
+            // Add QR Code label
+            ctx.fillStyle = '#1f2937';
+            ctx.font = 'bold 10px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('QR CODE', qrX + qrSize/2, qrY + qrSize + 15);
+            
+            // Download the image
+            const link = document.createElement('a');
+            link.download = 'recruitment-banner-' + Date.now() + '.png';
+            link.href = canvas.toDataURL('image/png', 1.0);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+    </script>
+</body>
+</html>
